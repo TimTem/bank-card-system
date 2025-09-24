@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # Service for the PostgreSQL database
   db:
     image: postgres:15.4-alpine
     container_name: bank_db
@@ -13,7 +12,6 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      # Named volume to persist data even if the container is removed
       - bank_db_data:/var/lib/postgresql/data
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
@@ -21,7 +19,6 @@ services:
       timeout: 5s
       retries: 5
 
-  # Service for the Spring Boot application
   app:
     build:
       context: .
