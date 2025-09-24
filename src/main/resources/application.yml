@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: bank-rest
+  datasource:
+    url: jdbc:postgresql://localhost:8080/adviser?currentSchema=admin
+    username: admin
+    password: admin
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  liquibase:
+    change-log: classpath:db/migration/db.changelog-master.xml
+  security:
+    jwt:
+      secret-key: 60695890be95bae04ccf8f00b2978631e075d9997024b1b77f05595f3f7b85ef
+      expiration: 86400000
+    user:
+      name: admin
+      password: '{bcrypt}$2a$10$Q78K6mEw85uL2.sWjP1.x.mXmYq.y.sX.9.y.y.7.y.1.y.m.z'
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  api-docs:
+    path: /api-docs
+    enabled: true
